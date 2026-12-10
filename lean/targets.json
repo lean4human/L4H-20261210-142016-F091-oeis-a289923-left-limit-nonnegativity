@@ -24,6 +24,30 @@
           "value": "该猜想用统一下界约束一个交替取整级数的形式逆在取左极限后的每一项系数。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero is included and zero entries are allowed. The parameter stays within the open unit interval and strictly below 19/21.",
+        "correspondence": {
+          "conclusion": "The target asserts existence, uniqueness among all stabilizing integer sequences, and nonnegativity at every index of that sequence.",
+          "correspondence": "The frozen manuscript makes the left-limit definition explicit by demanding eventual equality of integer coefficients for each fixed degree. The last Lean conjunct gives the all-index sign claim of COMMENTS.",
+          "definitions": "The kth denominator coefficient has sign (-1)^k and the floor of 1 + (k + 1)r. Its constant coefficient is one on the indicated domain, and Lean reads coefficient n of the corresponding formal inverse.",
+          "hypotheses": "The parameter r is real and strictly between zero and one. For each natural index the stabilization hypothesis tests all such parameters within a positive, index-dependent left neighborhood.",
+          "reviewer": "site-review--fS00FjE1VljKofSsXQM1OaKSjoGcJk4bLjeEtRQgbg",
+          "scope": "The sole external question is nonnegativity for A289923. Existence and uniqueness formalize the well-definedness of the sequence named by that question.",
+          "source_statement": "The NAME of OEIS A289923 specifies the formal reciprocal and approach from the left at 19/21. COMMENTS conjecture nonnegativity of all its terms, and OFFSET identifies zero as the first index."
+        },
+        "dependencies": "Only the literal denominator and its normalized reciprocal define the coefficients. The target assumes neither Barker’s rational generating function nor a fixed numeric approximation or finite table.",
+        "domains": "Power series have integer coefficients, parameter and radius are real, and all coefficient and sequence indices are natural numbers beginning at zero.",
+        "evidence": {
+          "audit_sha256": "95b80ca34ec74cbf1fd0e8275b2a496a0f3704d950e95d6b583a9613316a2d1f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "80eb59eee5451237f5fdc664385692b3e35454b2d17928a703db9db76d126e65"
+        },
+        "nonvacuity": "For any positive radius delta, subtract half the smaller of delta and 19/21 from 19/21 to obtain a real parameter satisfying all strict inequalities. The same construction with the minimum of two radii works for uniqueness.",
+        "preparer": "site-publication-9a4b9acbaa9f8fdfe7bafdcf417a22af53b605c9",
+        "reviewer": "site-review--fS00FjE1VljKofSsXQM1OaKSjoGcJk4bLjeEtRQgbg",
+        "source_sha256": "1129d812f97181d4a07ea241e4003cbacade2f4e59f0d64fa4f5d700e4a64223",
+        "target_digest": "d6dd9946552cd371c700ead64dfc561025309d519c466c20b922f53fcc6d9259"
+      },
       "source": {
         "authors": [
           "Clark Kimberling"
@@ -34,7 +58,7 @@
         "revision": "9a4b9acbaa9f8fdfe7bafdcf417a22af53b605c9",
         "sha256": "1129d812f97181d4a07ea241e4003cbacade2f4e59f0d64fa4f5d700e4a64223"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d6dd9946552cd371c700ead64dfc561025309d519c466c20b922f53fcc6d9259"
     }
   }

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For real $r$ with $0<r<1$, write $c_n(r)$ for the coefficient of $X^n$ in the formal inverse of\n$$\nD_r(X)=\\sum_{k=0}^{\\infty}(-1)^k\\lfloor 1+(k+1)r\\rfloor X^k\\in\\mathbb{Z}[[X]].\n$$",
+      "id": "literal-denominator",
+      "lean_fragment": "noncomputable def OEISA289923Target.parameterDenominator (r : ℝ) : PowerSeries ℤ :=\n  mk (fun k => (-1) ^ k * ⌊1 + ((k : ℝ) + 1) * r⌋)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0<r<1$, the coefficient of $X^0$ in $D_r$ is $\\lfloor 1+r\\rfloor=1$, so the inverse is defined in $\\mathbb{Z}[[X]]$.",
+      "id": "formal-inverse",
+      "lean_fragment": "noncomputable def OEISA289923Target.parameterInverse (r : ℝ) : PowerSeries ℤ :=\n  invOfUnit (OEISA289923Target.parameterDenominator r) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonnegative integer $n$ there is a real $\\delta>0$ such that $c_n(r)=a_n$ for all $r\\in(0,1)$ satisfying $19/21-\\delta<r<19/21$.",
+      "id": "coefficientwise-left-stabilization",
+      "lean_fragment": "def OEISA289923Target.IsLeftLimit (a : ℕ → ℤ) : Prop :=\n  ∀ n, ∃ δ : ℝ, 0 < δ ∧ ∀ r : ℝ,\n    0 < r → r < 1 → 19 / 21 - δ < r → r < 19 / 21 →\n      coeff n (OEISA289923Target.parameterInverse r) = a n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that there is a unique integer sequence $(a_n)_{n\\ge 0}$ with the following property.",
+      "id": "existence-and-uniqueness",
+      "lean_fragment": "∃ a : ℕ → ℤ, OEISA289923Target.IsLeftLimit a ∧\n    (∀ b : ℕ → ℤ, OEISA289923Target.IsLeftLimit b → b = a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $a_n\\ge 0$ for every $n\\ge 0$.",
+      "id": "all-index-nonnegativity",
+      "lean_fragment": "    (∀ b : ℕ → ℤ, OEISA289923Target.IsLeftLimit b → b = a) ∧ (∀ n : ℕ, 0 ≤ a n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9a4b9acbaa9f8fdfe7bafdcf417a22af53b605c9",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition retains the alternating floor denominator and its normalized integer formal reciprocal. It states existence and uniqueness through coefficientwise stabilization and asserts nonnegativity at every index, starting with zero.",
+      "credit": "The OEIS entry credits Clark Kimberling and dates the entry to 18 July 2017. The COMMENTS contain the conjecture without a separate date. Colin Barker supplied the rational generating formula. The fixed TrureTuring result proves the full frozen proposition.",
+      "motivation": "OEIS A289923 singles out the coefficients of a formal reciprocal as the real parameter approaches $19/21$ from below. The conjecture asks whether the stabilized coefficients all have the lower bound zero.",
+      "statement": "For real $r$ with $0<r<1$, write $c_n(r)$ for the coefficient of $X^n$ in the formal inverse of\n$$\nD_r(X)=\\sum_{k=0}^{\\infty}(-1)^k\\lfloor 1+(k+1)r\\rfloor X^k\\in\\mathbb{Z}[[X]].\n$$\nShow that there is a unique integer sequence $(a_n)_{n\\ge 0}$ with the following property. For every nonnegative integer $n$ there is a real $\\delta>0$ such that $c_n(r)=a_n$ for all $r\\in(0,1)$ satisfying $19/21-\\delta<r<19/21$. Prove that $a_n\\ge 0$ for every $n\\ge 0$.",
+      "title": "Kimberling’s nonnegativity conjecture for the OEIS A289923 left-limit sequence"
+    },
+    "zh": {
+      "contribution": "Lean 保留交替取整分母与其在整数形式幂级数环中的规范化逆，要求逐项稳定的整数数列存在且唯一，并断言从第零项起每项均非负。",
+      "credit": "OEIS 条目署名 Clark Kimberling，条目日期为 2017 年 7 月 18 日。COMMENTS 中的猜想没有另注日期。Colin Barker 提供有理生成函数，固定版本的 TrureTuring 声明证明整个冻结命题。",
+      "motivation": "OEIS A289923 取实参数从左侧趋于 $19/21$ 时形式逆的逐项系数。猜想询问稳定后的每一项是否都以零为下界。",
+      "statement": "对满足 $0<r<1$ 的实数 $r$，记 $c_n(r)$ 为下列形式幂级数的逆中 $X^n$ 的系数。\n$$\nD_r(X)=\\sum_{k=0}^{\\infty}(-1)^k\\lfloor 1+(k+1)r\\rfloor X^k\\in\\mathbb{Z}[[X]].\n$$\n证明存在唯一的整数数列 $(a_n)_{n\\ge 0}$ 满足以下性质。对每个非负整数 $n$，存在实数 $\\delta>0$，使得对所有满足 $19/21-\\delta<r<19/21$ 的 $r\\in(0,1)$，均有 $c_n(r)=a_n$。证明对每个 $n\\ge 0$ 均有 $a_n\\ge 0$。",
+      "title": "Kimberling 关于 OEIS A289923 左极限数列的非负性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-142016-F091-oeis-a289923-left-limit-nonnegativity",
+  "review_scope": {
+    "boundary_cases": "Index zero is included and zero entries are allowed. The parameter stays within the open unit interval and strictly below 19/21.",
+    "correspondence": {
+      "conclusion": "The target asserts existence, uniqueness among all stabilizing integer sequences, and nonnegativity at every index of that sequence.",
+      "correspondence": "The frozen manuscript makes the left-limit definition explicit by demanding eventual equality of integer coefficients for each fixed degree. The last Lean conjunct gives the all-index sign claim of COMMENTS.",
+      "definitions": "The kth denominator coefficient has sign (-1)^k and the floor of 1 + (k + 1)r. Its constant coefficient is one on the indicated domain, and Lean reads coefficient n of the corresponding formal inverse.",
+      "hypotheses": "The parameter r is real and strictly between zero and one. For each natural index the stabilization hypothesis tests all such parameters within a positive, index-dependent left neighborhood.",
+      "reviewer": "site-review--fS00FjE1VljKofSsXQM1OaKSjoGcJk4bLjeEtRQgbg",
+      "scope": "The sole external question is nonnegativity for A289923. Existence and uniqueness formalize the well-definedness of the sequence named by that question.",
+      "source_statement": "The NAME of OEIS A289923 specifies the formal reciprocal and approach from the left at 19/21. COMMENTS conjecture nonnegativity of all its terms, and OFFSET identifies zero as the first index."
+    },
+    "dependencies": "Only the literal denominator and its normalized reciprocal define the coefficients. The target assumes neither Barker’s rational generating function nor a fixed numeric approximation or finite table.",
+    "domains": "Power series have integer coefficients, parameter and radius are real, and all coefficient and sequence indices are natural numbers beginning at zero.",
+    "nonvacuity": "For any positive radius delta, subtract half the smaller of delta and 19/21 from 19/21 to obtain a real parameter satisfying all strict inequalities. The same construction with the minimum of two radii works for uniqueness.",
+    "preparer": "site-publication-9a4b9acbaa9f8fdfe7bafdcf417a22af53b605c9",
+    "reviewer": "site-review--fS00FjE1VljKofSsXQM1OaKSjoGcJk4bLjeEtRQgbg",
+    "source_sha256": "1129d812f97181d4a07ea241e4003cbacade2f4e59f0d64fa4f5d700e4a64223",
+    "target_digest": "d6dd9946552cd371c700ead64dfc561025309d519c466c20b922f53fcc6d9259"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling"
+    ],
+    "locator": "OEIS A289923, COMMENTS, “Conjecture:  all the terms are nonnegative.” The sequence name defines the left limit at 19/21 and OFFSET gives 0,2.",
+    "path": "README.md",
+    "prior_credit": "Clark Kimberling is credited for OEIS A289923. Colin Barker contributed the rational generating function in FORMULA on 20 July 2017. The TrureTuring declaration D5.S1.Recurrence.Invariants.A289923LeftLimitNonnegative.result at revision 5c944556f920f3b2806b458e82866ad0544e7b5b proves the complete coefficientwise left-limit statement, including existence, uniqueness and nonnegativity.",
+    "revision": "9a4b9acbaa9f8fdfe7bafdcf417a22af53b605c9",
+    "sha256": "1129d812f97181d4a07ea241e4003cbacade2f4e59f0d64fa4f5d700e4a64223"
+  },
+  "source_digest": "1129d812f97181d4a07ea241e4003cbacade2f4e59f0d64fa4f5d700e4a64223",
+  "sources": {
+    "README.md": {
+      "sha256": "1129d812f97181d4a07ea241e4003cbacade2f4e59f0d64fa4f5d700e4a64223"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\nnoncomputable def OEISA289923Target.parameterDenominator (r : ℝ) : PowerSeries ℤ :=\n  mk (fun k => (-1) ^ k * ⌊1 + ((k : ℝ) + 1) * r⌋)\n\nnoncomputable def OEISA289923Target.parameterInverse (r : ℝ) : PowerSeries ℤ :=\n  invOfUnit (OEISA289923Target.parameterDenominator r) 1\n\n/-- Each index may use its own left neighborhood. -/\ndef OEISA289923Target.IsLeftLimit (a : ℕ → ℤ) : Prop :=\n  ∀ n, ∃ δ : ℝ, 0 < δ ∧ ∀ r : ℝ,\n    0 < r → r < 1 → 19 / 21 - δ < r → r < 19 / 21 →\n      coeff n (OEISA289923Target.parameterInverse r) = a n\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℤ, OEISA289923Target.IsLeftLimit a ∧\n    (∀ b : ℕ → ℤ, OEISA289923Target.IsLeftLimit b → b = a) ∧ (∀ n : ℕ, 0 ≤ a n)\n",
+    "state": "preparing",
+    "target_digest": "d6dd9946552cd371c700ead64dfc561025309d519c466c20b922f53fcc6d9259"
+  },
+  "target_id": "proposition"
+}

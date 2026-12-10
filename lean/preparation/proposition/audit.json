@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k = 0 the sign is positive and the floor is that of 1 + r. At k = 1 the coefficient is minus the floor of 1 + 2r.",
+      "clause": "literal-denominator",
+      "conclusion": "The PowerSeries constructor specifies every coefficient of the literal alternating floor denominator in the source sequence name.",
+      "definitions": "The exponent k controls both the alternating sign and the term (k + 1)r inside the floor.",
+      "dependencies": "This clause uses the formal integer power series constructor, integer floor and the real cast of k.",
+      "hypotheses": "The definition accepts every real r. Its use as the source denominator for inversion is on the open unit interval.",
+      "nonvacuity": "Every real r in the intended domain gives a well-defined integer floor at each index, including index zero.",
+      "quantifiers": "The denominator has an integer coefficient for each natural exponent k and takes a real parameter r.",
+      "scope_and_credit": "OEIS A289923 names this denominator in its sequence heading, and its MATHEMATICA code spells out the general kth term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inverse constant coefficient is 1 on the full open unit interval. The endpoints are outside this interpretation.",
+      "clause": "formal-inverse",
+      "conclusion": "The inverse belongs to the formal power series ring over the integers, and coeff n reads the coefficient of the nth power.",
+      "definitions": "Lean uses invOfUnit with the unit 1 on the literal integer-coefficient denominator, which is the formal reciprocal on this domain.",
+      "dependencies": "The normalization follows from the explicit zeroth coefficient. The reciprocal uses the formal power series unit operation.",
+      "hypotheses": "The strict unit-interval bounds give 1 < 1 + r < 2, so the denominator constant coefficient is exactly 1.",
+      "nonvacuity": "The left neighborhoods of 19/21 used here meet the unit interval, on which the normalization is valid.",
+      "quantifiers": "The normalized formal inverse is interpreted for every real r with 0 < r < 1 and has one coefficient at each natural index.",
+      "scope_and_credit": "The OEIS sequence name uses a reciprocal of the alternating floor series. The frozen assumptions explain its integer formal interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right endpoint is excluded, and the same condition covers index zero. No single radius for every n is required.",
+      "clause": "coefficientwise-left-stabilization",
+      "conclusion": "Under those bounds the value of coeff n on the literal formal inverse equals a n for every eligible r.",
+      "definitions": "IsLeftLimit expresses coefficientwise eventual equality between the inverse coefficient and the nth entry of an integer sequence.",
+      "dependencies": "The relation uses the literal denominator, its normalized inverse, coefficient extraction and real inequalities.",
+      "hypotheses": "The domain requires 0 < r < 1 and 19/21 - delta < r < 19/21. The radius may depend on the index.",
+      "nonvacuity": "With t the smaller of delta and 19/21, the real 19/21 - t/2 lies in the domain and in the indicated strict left neighborhood.",
+      "quantifiers": "For each natural n there exists a positive real delta, followed by a universal real r satisfying all four strict bounds.",
+      "scope_and_credit": "The sequence name fixes approach from the left at 19/21. Eventual equality is the coefficientwise formulation for these stabilizing integer values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The uniqueness quantifier compares sequences at every index, including index zero, with potentially different radii per sequence.",
+      "clause": "existence-and-uniqueness",
+      "conclusion": "The first two conjuncts exhibit a stabilizing sequence and assert its uniqueness among all sequences satisfying the predicate.",
+      "definitions": "Existence and uniqueness concern IsLeftLimit on functions from the natural numbers to the integers. The equality is of entire functions.",
+      "dependencies": "Both existence and uniqueness use the same parameterInverse and IsLeftLimit definitions. They are proof obligations in the target.",
+      "hypotheses": "The competing sequence b is subject only to IsLeftLimit. Nonnegativity is a separate conclusion about a.",
+      "nonvacuity": "For each index, half the minimum of both positive radii and 19/21 subtracted from 19/21 gives a point in both eligible neighborhoods.",
+      "quantifiers": "The target first chooses one integer sequence a. Every integer sequence b satisfying the same limit predicate must equal a.",
+      "scope_and_credit": "Existence and uniqueness make the limiting sequence named by OEIS well defined. The archive identifies one external conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition includes n = 0 and permits terms equal to zero, as in the finite data in the source.",
+      "clause": "all-index-nonnegativity",
+      "conclusion": "Every stabilized coefficient is nonnegative, as the OEIS COMMENTS explicitly conjecture.",
+      "definitions": "The inequality is in the integers. Lean writes 0 ≤ a n for the same weak lower bound as the source and both translations.",
+      "dependencies": "The assertion needs the frozen stabilization definition. Barker’s formula and the finite table appear only as bibliography and context.",
+      "hypotheses": "There is no extra assumption on the index or on the signs of the preceding terms. The sequence satisfies IsLeftLimit.",
+      "nonvacuity": "The existence conjunct provides a witness sequence, and the quantifier includes the zeroth index given by the source OFFSET.",
+      "quantifiers": "The final universal quantifier covers every natural n of the sequence a from the preceding existence and uniqueness claims.",
+      "scope_and_credit": "Clark Kimberling is credited for the OEIS entry. The subsequently fixed TrureTuring declaration proves the full frozen target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "80eb59eee5451237f5fdc664385692b3e35454b2d17928a703db9db76d126e65",
+  "repository": "lean4human/L4H-20261210-142016-F091-oeis-a289923-left-limit-nonnegativity",
+  "reviewer_operation": "site-review--fS00FjE1VljKofSsXQM1OaKSjoGcJk4bLjeEtRQgbg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The primary source is the frozen OEIS A289923 entry. Its sequence heading gives the literal reciprocal, floor notation and left endpoint. OFFSET starts at zero, COMMENTS contain the sole external conjecture, and the MATHEMATICA expression confirms the general denominator coefficient. The review covers the denominator, normalized inverse, exact coefficientwise stabilization, existence and uniqueness, and weak nonnegativity at all indices. The source’s rational generating function, fixed-parameter calculation and finite table are background. The full later proof is separately credited to the fixed TrureTuring result.",
+  "source_digest": "1129d812f97181d4a07ea241e4003cbacade2f4e59f0d64fa4f5d700e4a64223",
+  "target_id": "proposition"
+}

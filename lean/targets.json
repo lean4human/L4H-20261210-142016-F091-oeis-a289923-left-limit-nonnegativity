@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-142016-F091-oeis-a289923-left-limit-nonnegativity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For real $r$ with $0<r<1$, write $c_n(r)$ for the coefficient of $X^n$ in the formal inverse of\n$$\nD_r(X)=\\sum_{k=0}^{\\infty}(-1)^k\\lfloor 1+(k+1)r\\rfloor X^k\\in\\mathbb{Z}[[X]].\n$$\nShow that there is a unique integer sequence $(a_n)_{n\\ge 0}$ with the following property. For every nonnegative integer $n$ there is a real $\\delta>0$ such that $c_n(r)=a_n$ for all $r\\in(0,1)$ satisfying $19/21-\\delta<r<19/21$. Prove that $a_n\\ge 0$ for every $n\\ge 0$.",
+          "title": "Kimberling’s nonnegativity conjecture for the OEIS A289923 left-limit sequence",
+          "value": "The conjecture gives an all-index lower bound for the limiting coefficients of a formal reciprocal of an alternating floor series."
+        },
+        "zh": {
+          "statement": "对满足 $0<r<1$ 的实数 $r$，记 $c_n(r)$ 为下列形式幂级数的逆中 $X^n$ 的系数。\n$$\nD_r(X)=\\sum_{k=0}^{\\infty}(-1)^k\\lfloor 1+(k+1)r\\rfloor X^k\\in\\mathbb{Z}[[X]].\n$$\n证明存在唯一的整数数列 $(a_n)_{n\\ge 0}$ 满足以下性质。对每个非负整数 $n$，存在实数 $\\delta>0$，使得对所有满足 $19/21-\\delta<r<19/21$ 的 $r\\in(0,1)$，均有 $c_n(r)=a_n$。证明对每个 $n\\ge 0$ 均有 $a_n\\ge 0$。",
+          "title": "Kimberling 关于 OEIS A289923 左极限数列的非负性猜想",
+          "value": "该猜想用统一下界约束一个交替取整级数的形式逆在取左极限后的每一项系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling"
+        ],
+        "locator": "OEIS A289923, COMMENTS, “Conjecture:  all the terms are nonnegative.” The sequence name defines the left limit at 19/21 and OFFSET gives 0,2.",
+        "path": "README.md",
+        "prior_credit": "Clark Kimberling is credited for OEIS A289923. Colin Barker contributed the rational generating function in FORMULA on 20 July 2017. The TrureTuring declaration D5.S1.Recurrence.Invariants.A289923LeftLimitNonnegative.result at revision 5c944556f920f3b2806b458e82866ad0544e7b5b proves the complete coefficientwise left-limit statement, including existence, uniqueness and nonnegativity.",
+        "revision": "9a4b9acbaa9f8fdfe7bafdcf417a22af53b605c9",
+        "sha256": "1129d812f97181d4a07ea241e4003cbacade2f4e59f0d64fa4f5d700e4a64223"
+      },
+      "state": "preparing",
+      "target_digest": "d6dd9946552cd371c700ead64dfc561025309d519c466c20b922f53fcc6d9259"
+    }
+  }
 }
